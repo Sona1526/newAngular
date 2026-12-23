@@ -1,0 +1,52 @@
+.gif-popup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeZoomIn 1s ease forwards;
+}
+
+@keyframes fadeZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gif-popup-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+
+
+
+
+
+
+
+
+
+.card-body-bg {
+  background-image: url('/assets/images/Animation-2.gif');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 300px auto; /* Adjust as needed */
+  animation: gifZoomEffect 5s ease-in-out forwards;
+}
+
+@keyframes gifZoomEffect {
+  0% {
+    background-size: 200px auto;
+    opacity: 0.5;
+  }
+  100% {
+    background-size: 300px auto;
+    opacity: 1;
+  }
+}
+

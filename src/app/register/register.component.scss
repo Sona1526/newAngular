@@ -1,0 +1,15 @@
+.input-group .form-control {
+  border:1px solid #dee2e6;
+}
+
+.input-group .btn {
+  border: 1px solid #dee2e6;
+  width:50px;
+}.input-group .btn:hover {
+ background-color:#ffc200!important ;
+}
+.input-group:hover .form-control,
+.input-group:hover .btn {
+  border: 1px solid #ffc200 !important;
+}
+

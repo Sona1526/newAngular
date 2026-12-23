@@ -9,9 +9,13 @@ import { HotelsComponent } from './hotels/hotels.component';
 import { HoteldetailsComponent } from './hoteldetails/hoteldetails.component';
 import { BookingPageComponent } from './booking-page/booking-page.component';
 import { BookingConfirmationComponent } from './booking-confirmation/booking-confirmation.component';
+import { RegisterComponent } from './register/register.component';
+import { LoginComponent } from './login/login.component';
 
 export const routes: Routes = [
   {path:'' , component:HomeComponent},
+  {path:'register' , component:RegisterComponent},
+  {path:'login' , component:LoginComponent},
   {path:'myprojects' , component:MyprojectsComponent},
   {path:'hotelbooking' , component:HotelbookingComponent},
   {path:'hotels' , component:HotelsComponent},

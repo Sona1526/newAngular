@@ -1,21 +1,31 @@
 <app-hotel-booking-navbar></app-hotel-booking-navbar>
-<div class="container-fluid">
+<div class="container-fluid mt-4 p-0">
   <div class="container">
     <div class="row">
-      <div class="col-lg-3 col-md-3 col-sm-3">
-        <div class="card" *ngFor="let filter of filterList">
+      <div class="col-sm-12 d-block d-md-none ps-1">
+        <button type="button" class="btn bg-warning custom-btn custom-btn-bg custom-btn-link" (click)="toggleMobileFilter()">Filter</button>
+        <!-- <button type="button" class="btn bg-warning custom-btn custom-btn-bg custom-btn-link" (click)="toggleMobileSort()">Sort</button> -->
+      </div>
+      <div class="col-lg-3 col-md-3 col-sm-12 filter-column"  [class.show-mobile-filter]="isMobileFilterVisible">
+        <div class="card mb-5" *ngFor="let filter of filterList">
           <form #filterForm="ngForm" method="post">
             <div class="card-body">
-              <div class="mb-0">
-                <h5>Filter by:</h5>
+              <div class="mb-5">
+                <!-- close btn for mobile view -->
+                <div class="d-block d-md-none float-end mb-2">
+                  <button type="button" class="close btn btn-danger px-2 py-1 fs-5 fw-bolder" aria-label="Close" (click)="isMobileFilterVisible = false">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </div>
+                <h5>Filter by</h5>
                 <h6>Your budget (per night)</h6>
                 <div class="d-flex align-items-center justify-content-between">
                   <label class="form-label me-2">Min: &#8377;{{ minBudget }}</label>
-                  <label class="form-label ms-2">Max: &#8377;{{ maxBudget === 10000 ? '10000+' : maxBudget }}</label>
+                  <label class="form-label ms-2">Max: &#8377;{{ maxBudget === 7000 ? '7000+' : maxBudget }}</label>
                 </div>
                 <div class="d-flex align-items-center gap-3">
-                  <input type="range" class="form-range" min="300"  max="10000"  step="10" [(ngModel)]="minBudget" name="minBudget"  (input)="validateRange()" />
-                  <input type="range" class="form-range" min="300" max="10000" step="10" [(ngModel)]="maxBudget" name="maxBudget" (input)="validateRange()"  />
+                  <input type="range" class="form-range" min="300"  max="7000"  step="100" [(ngModel)]="minBudget" name="minBudget"  (input)="validateRange()" />
+                  <input type="range" class="form-range" min="300" max="7000" step="100" [(ngModel)]="maxBudget" name="maxBudget" (input)="validateRange()"  />
                 </div>
               </div>
             </div><hr>
@@ -27,9 +37,9 @@
                   <h6 class="mt-0">{{ section.label }}</h6>
                   <ul class="list-unstyled">
                     <li class="form-check mb-2" *ngFor="let item of sanitizeFilterValues(section.key, filter)">
-                      <input class="form-check-input" type="checkbox" [checked]="isChecked(item)"
+                      <input class="form-check-input border-primary fs-5" type="checkbox" [checked]="isChecked(item)"
                               (change)="onCheckboxChange(item, $event)">
-                      <label class="form-check-label d-flex justify-content-between">
+                      <label class="py-1 form-check-label d-flex justify-content-between">
                       <span>{{ item }}</span>
                         <!-- <span class="badge bg-secondary">{{ getItemCount(section.key, item) }}</span> -->
                       </label>
@@ -41,18 +51,18 @@
           </form>
         </div>
       </div>
-      <div class="col-lg-9 col-md-9 col-sm-9">
-        <h3 class="card-title m-1 p-1">{{searchResult.length}} Properties Found in {{receivedMessage | titlecase}}</h3>
+      <div class="col-lg-9 col-md-9 col-12 p-0">
+        <h3 class="card-title card-title-sm ms-3 py-1">{{searchResult.length}} Properties Found in {{receivedMessage | titlecase}}</h3>
         <div class="card border-0" *ngIf="searchResult.length > 0 ">
-          <div class="card-body" *ngFor="let hotel of searchResult">
-            <div class="card border-0 p-3 bg-white shadow-sm shadow-primary">
+          <div class="card-body pb-1 card-body-content" *ngFor="let hotel of searchResult;let i=index;">
+            <div class="card border-1 border-white p-3 bg-white shadow-sm shadow-primary hotelHighlight">
               <div class="row">
-                <div class="col-lg-4 col-md-12 col-sm-12 col-xs-12 ">
-                  <a [routerLink]="['/hotelDetails', hotel.id]"><img src="hotelbookingimages/tajmahal.jpg" class="w-100 img-fluid" ></a>
+                <div class="col-lg-4 col-md-12 col-12">
+                  <a [routerLink]="['/hotelDetails', hotel.id]"><img src="assets/hotelbookingimages/{{hotel.imageList[0]}}.jpg" class="w-100 h-100 img-fluid" style="height: 100%;min-height:100%;"></a>
                 </div>
-                <div class="col-lg-5 col-md-10 col-sm-11 col-xs-11 " [routerLink]="['/hotelDetails', hotel.id]">
+                <div class="col-lg-5 col-md-10 col-8 " [routerLink]="['/hotelDetails', hotel.id]">
                   <h5>
-                    <a [routerLink]="['/hotelDetails', hotel.id]" class="text-primary fw-bolder text-decoration-none">{{hotel.hotelName}}
+                    <a [routerLink]="['/hotelDetails', hotel.id]" class="card-title fs-4 fw-bolder text-decoration-none">{{hotel.hotelName}}
                       <small style="font-size: small;" class="ps-1" *ngFor="let star of getStars(hotel.starRating)">
                          <i class="text-warning bi bi-star-fill"></i>
                       </small>
@@ -61,9 +71,10 @@
                       </small>
                     </a>
                   </h5>
-                  <a [routerLink]="['/hotelDetails', hotel.id]" class="text-primary">{{ hotel.site | titlecase}} - {{hotel.propertyType}}</a><br>
-                  <a [routerLink]="['/hotelDetails', hotel.id]" style="font-size: small;">{{hotel.address}}</a>
+                  <a [routerLink]="['/hotelDetails', hotel.id]" class="card-title">{{ hotel.site | titlecase}} - {{hotel.propertyType}}</a><br>
+                  <a [routerLink]="['/hotelDetails', hotel.id]" class="card-title" style="font-size: small;">{{hotel.address}}</a>
                   <div style="line-height:1.1;" class="ps-3 mt-1 border-start">
+                    <small style="font-size: small;">{{hotel.shortDescriptions[0]}}</small><br>
                     <small style="font-size: small;">{{hotel.choices}}</small>
                     <h6 style="margin-top: 50px;" class="p-0 m-0" *ngFor="let ament of hotel.hotelAmenities">
                       <small style="font-size: small;" class="text-success fw-bolder" *ngIf="ament === 'Breakfast'"> {{ament}} Included</small>
@@ -74,16 +85,36 @@
 
                   </div>
                 </div>
-                <div class="col-lg-3 col-md-2 col-sm-1 col-xs-1 text-end">
-                  <p class=""><small class="bg-primary text-white p-1">{{hotel.reviewRating}}</small><small> {{hotel.reviewCount}} reviews</small></p>
-                  <p><small class="text-muted" style="font-size: x-small;">1 night, 2 adults</small><br>
-                  <s>&#8377;{{ hotel.actualPrice }}</s> <strong> &#8377;{{ hotel.offerPrice }}</strong></p>
-                  <button type="button" class="btn btn-warning" [routerLink]="['/hotelDetails', hotel.id]">See Availability</button>
+                <div class="col-lg-3 col-md-2 col-4 text-end">
+                  <p class="my-1"><small class="bg-primary text-white p-1">{{hotel.reviewRating}}</small><small> {{hotel.reviewCount}} reviews</small></p>
+                  <p class="m-0"><small class="text-muted" style="font-size: small;">1 night,
+                    {{ searchedinput1 != 0  ? (searchedinput1>1 ? searchedinput1 +' adults' :searchedinput1+' adult') :( hotel.roomTypes[0].guests >1 ? hotel.roomTypes[0].guests+' adults': hotel.roomTypes[0].guests+' adult') }}
+                  </small></p>
+                  <p class="mt-1 mb-1"><s>&#8377;{{ hotel.roomTypes[0].roomPrice }}</s> <span class="bg-success text-white p-1 rounded ms-1" style="font-size: 15px;">{{ hotel.roomTypes[0].offerPrice }}%</span></p>
+                  <p><strong> &#8377;{{ hotel.roomTypes[0].roomPrice * (1 - (hotel.roomTypes[0].offerPrice / 100)) | number:'1.0-0' }}</strong><br><small> +&#8377;{{calculateGstAmount(hotel.roomTypes[0].roomPrice) | number:'1.0-0' }} GST</small></p>
+                  <div class="">
+                    <button type="button" class="btn btn-primary see-avl-btn text-white" [routerLink]="['/hotelDetails', hotel.id]">See Availability</button>
+                  </div>
+                </div>
+                <div class="col-12 d-block d-md-none d-flex justify-content-end ">
+                  <button type="button" class="btn btn-primary text-white" [routerLink]="['/hotelDetails', hotel.id]">See Availability</button>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        <!-- <div class="card border-0" *ngIf="searchResult.length <= 0 ">
+            <h1 class="d-flex justify-content-center">No Results Found...</h1>
+        </div> -->
+        <div class="card border-0 text-center mt-5" *ngIf="searchResult.length <= 0">
+          <h1 class="letter-animation">
+            <i class="bi bi-search d-flex justify-content-center "></i><br>
+            <ng-container *ngFor="let char of noResultMessage.split(''); let i = index">
+              <span [style.animation-delay]="(i * 0.05) + 's'">{{ char === ' ' ? '\u00A0' : char }}</span>
+            </ng-container>
+          </h1>
+        </div>
+
       </div>
     </div>
   </div>

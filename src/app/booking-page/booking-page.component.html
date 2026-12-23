@@ -1,54 +1,188 @@
-<a href="/booking-confirmation" class="btn btn-primary mt-4 px-4 py-2">Back to Home</a>
-<div class="container my-5" style="max-width: 800px;">
-  <h2 class="text-center mb-4">Guest Information</h2>
-
-  <form #bookingForm="ngForm" (ngSubmit)="submitBooking(bookingForm)" class="p-4 border rounded-4 shadow-sm">
-    <div class="row mb-3">
-      <div class="col-md-6">
-        <label for="firstName" class="form-label">First Name</label>
-        <input type="text" id="firstName" name="firstName" [(ngModel)]="bookingDetails.firstName" class="form-control" required>
+<app-hotel-booking-navbar></app-hotel-booking-navbar>
+<div class="container-fluid mb-5">
+  <div class="container mt-5">
+    <div class="row">
+      <!-- leftside content -->
+      <div class="col-lg-4 col-md-4 col-12">
+        <div class="border rounded-4 shadow-sm p-3 bg-white mb-3">
+          <h3 class="mb-3 text-primary">Booking Summary</h3>
+          <div *ngIf="detail">
+            <h4>{{ detail.hotelName }} <small style="font-size: medium;" class="px-1"
+                *ngFor="let star of getStars(detail?.starRating)">
+                <i class="text-warning bi bi-star-fill"></i>
+              </small>
+              <small style="font-size: medium;" class="px-1" *ngIf="(detail?.starRating ?? 0) %1!== 0">
+                <i class="text-warning bi bi-star-half"></i>
+              </small>
+            </h4>
+            <small class="mb-1"><i class="bi bi-geo-alt-fill me-1"></i> {{ detail.address }}</small>
+          </div>
+        </div>
+        <div class="border rounded-4 shadow-sm  bg-white">
+          <div class="p-3">
+            <div class="row">
+              <p style="font-size:larger;font-weight: 600;">Your Booking Details</p>
+              <div class="col-6 border-end">
+                <p class="mb-2"><strong>Check-in</strong></p>
+                <p><strong>{{today}} </strong><br>
+                  <small>From 12:00</small>
+                </p>
+              </div>
+              <div class="col-6">
+                <p class="mb-2"><strong>Check-out</strong></p>
+                <p>
+                  <strong>{{tomorrow}} </strong><br>
+                  <small>Until 12:00</small>
+                </p>
+              </div>
+            </div>
+            <hr>
+            <div *ngFor="let room of roomNameNos">
+              <p class="mb-3">
+                <strong>{{ room.roomName }} Room</strong> x <small>{{ room.roomsBooked }} {{room.roomsBooked >1 ? 'rooms'
+                  :'room'}}</small><br>
+                <!-- <small>Price ₹{{ room.roomsBooked * room.roomOfferPrice }} <hr> </small> -->
+              </p>
+            </div>
+            <hr>
+            <p><strong>Total Rooms:</strong> {{ this.totalRooms }} <small>{{this.totalRooms >1 ?
+                'rooms':'room'}}</small>
+            </p>
+          </div>
+          <div class="bg-light p-3">
+            <div class="d-flex justify-content-between">
+              <p><strong>Total Price:</strong></p>
+              <h3><strong> ₹{{ totPrice | number:'1.0-0' }} </strong></h3>
+            </div>
+            <p class="d-flex justify-content-end pt-0 mt-0" style="font-size:small;line-height: 0.7;">+ Taxes and
+              Charges</p>
+          </div>
+          <div class="p-3">
+            <p><strong>Price Information</strong></p>
+            <p><small>Excludes Taxes and Charges</small></p>
+          </div>
+        </div>
       </div>
-      <div class="col-md-6">
-        <label for="lastName" class="form-label">Last Name</label>
-        <input type="text" id="lastName" name="lastName" [(ngModel)]="bookingDetails.lastName" class="form-control" required>
+      <!-- rightside content -->
+      <div class="col-lg-8 col-md-8 col-12">
+        <div class="contact-form mt-0">
+          <form #bookingForm="ngForm" (ngSubmit)="submitBooking(bookingForm)" class="p-4 border rounded-4 shadow-sm">
+            <div class="row mb-1">
+              <h2 class="mb-4">Enter Your Details</h2>
+
+              <!-- First Name -->
+              <div class="col-md-6">
+                <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                <input type="text" id="firstName" name="firstName" #firstName="ngModel" autofocus
+                  [(ngModel)]="bookingDetails.firstName" class="form-control m-0" required minlength="2" maxlength="10"
+                  pattern="^[A-Za-z ]+$">
+                <span class="text-danger" *ngIf="firstName.invalid && (firstName.touched || firstName.dirty)">
+                  <ng-container *ngIf="firstName.errors?.['required']">First name is required.</ng-container>
+                  <ng-container *ngIf="firstName.errors?.['minlength']">Minimum length should be 2.</ng-container>
+                  <ng-container *ngIf="firstName.errors?.['maxlength']">Max length is 10.</ng-container>
+                  <ng-container *ngIf="firstName.errors?.['pattern']">Should contain only alphabets.</ng-container>
+                </span>
+              </div>
+
+              <!-- Last Name -->
+              <div class="col-md-6">
+                <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                <input type="text" id="lastName" name="lastName" #lastName="ngModel"
+                  [(ngModel)]="bookingDetails.lastName" class="form-control m-0" required pattern="^[A-Za-z ]+$">
+                <span class="text-danger" *ngIf="lastName.invalid && (lastName.touched || lastName.dirty)">
+                  <ng-container *ngIf="lastName.errors?.['required']">Last name is required.</ng-container>
+                  <ng-container *ngIf="lastName.errors?.['pattern']">Should contain only alphabets.</ng-container>
+                </span>
+              </div>
+            </div>
+            <div class="row mb-1">
+              <!-- Email -->
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
+                <input type="email" id="email" name="email" #email="ngModel"
+                  [(ngModel)]="bookingDetails.email" class="form-control m-0" required email>
+                <span class="text-danger" *ngIf="email.invalid && (email.touched || email.dirty)">
+                  <ng-container *ngIf="email.errors?.['required']">Email is required.</ng-container>
+                  <ng-container *ngIf="email.errors?.['email']">Invalid email format.</ng-container>
+                </span>
+              </div>
+
+              <!-- Phone -->
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                <input type="tel" id="phone" name="phone" #phone="ngModel"
+                  [(ngModel)]="bookingDetails.phone" class="form-control m-0" required pattern="^[0-9]{10}$" maxlength="10">
+                <span class="text-danger" *ngIf="phone.invalid && (phone.touched || phone.dirty)">
+                  <ng-container *ngIf="phone.errors?.['required']">Phone number is required.</ng-container>
+                  <ng-container *ngIf="phone.errors?.['pattern']">Must be a 10-digit number.</ng-container>
+                </span>
+              </div>
+            </div>
+            <div class="row mb-1">
+              <!-- City -->
+              <div class="col-md-6">
+                <label class="form-label">City <span class="text-danger">*</span></label>
+                <input type="text" name="city" #city="ngModel" class="form-control m-0"
+                  [(ngModel)]="bookingDetails.city" required>
+                <span class="text-danger" *ngIf="city.invalid && (city.touched || city.dirty)">
+                  <ng-container *ngIf="city.errors?.['required']">City is required.</ng-container>
+                </span>
+              </div>
+
+              <!-- State -->
+              <div class="col-md-6">
+                <label class="form-label">State <span class="text-danger">*</span></label>
+                <input type="text" name="state" #state="ngModel" class="form-control m-0"
+                  [(ngModel)]="bookingDetails.state" required>
+                <span class="text-danger" *ngIf="state.invalid && (state.touched || state.dirty)">
+                  <ng-container *ngIf="state.errors?.['required']">State is required.</ng-container>
+                </span>
+              </div>
+            </div>
+            <div class="row mb-1">
+              <!-- Pincode -->
+              <div class="col-md-6">
+                <label class="form-label">Pincode <span class="text-danger">*</span></label>
+                <input type="text" name="pincode" #pincode="ngModel" class="form-control m-0"
+                  [(ngModel)]="bookingDetails.pincode" required pattern="^[0-9]{6}$" maxlength="6">
+                <span class="text-danger" *ngIf="pincode.invalid && (pincode.touched || pincode.dirty)">
+                  <ng-container *ngIf="pincode.errors?.['required']">Pincode is required.</ng-container>
+                  <ng-container *ngIf="pincode.errors?.['pattern']">Must be a 6-digit number.</ng-container>
+                </span>
+              </div>
+
+              <!-- Country -->
+              <div class="col-md-6">
+                <label for="country" class="form-label">Country <span class="text-danger">*</span></label>
+                <select id="country" name="country" #country="ngModel"
+                  [(ngModel)]="bookingDetails.country" class="form-control m-0" required>
+                  <option value="" disabled selected>Select Country</option>
+                  <option *ngFor='let g of ["INDIA"]' [value]="g">{{ g }}</option>
+                </select>
+                <span class="text-danger" *ngIf="country.invalid && (country.touched || country.dirty)">
+                  <ng-container *ngIf="country.errors?.['required']">Country is required.</ng-container>
+                </span>
+              </div>
+
+            </div>
+            <!-- Special Requests -->
+            <div class="mb-3">
+              <label for="specialRequests" class="form-label">Special Requests (Optional)</label>
+              <textarea id="specialRequests" name="specialRequests" [(ngModel)]="bookingDetails.specialRequests"
+                class="form-control m-0" rows="3"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary px-5 py-2" [disabled]="bookingForm.invalid">
+                Confirm Booking
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
-    </div>
 
-    <div class="mb-3">
-      <label for="email" class="form-label">Email Address</label>
-      <input type="email" id="email" name="email" [(ngModel)]="bookingDetails.email" class="form-control" required>
     </div>
-
-    <div class="mb-3">
-      <label for="phone" class="form-label">Phone Number</label>
-      <input type="tel" id="phone" name="phone" [(ngModel)]="bookingDetails.phone" class="form-control" required>
-    </div>
-
-    <div class="row mb-3">
-      <div class="col-md-6">
-        <label for="guests" class="form-label">Number of Guests</label>
-        <select id="guests" name="guests" [(ngModel)]="bookingDetails.guests" class="form-select" required>
-          <option value="">Select Guests</option>
-          <option *ngFor="let g of [1,2,3,4,5]" [value]="g">{{ g }}</option>
-        </select>
-      </div>
-
-      <div class="col-md-6">
-        <label for="rooms" class="form-label">Number of Rooms</label>
-        <select id="rooms" name="rooms" [(ngModel)]="bookingDetails.rooms" class="form-select" required>
-          <option value="">Select Rooms</option>
-          <option *ngFor="let r of [1,2,3,4,5]" [value]="r">{{ r }}</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="mb-3">
-      <label for="specialRequests" class="form-label">Special Requests (Optional)</label>
-      <textarea id="specialRequests" name="specialRequests" [(ngModel)]="bookingDetails.specialRequests" class="form-control" rows="3"></textarea>
-    </div>
-
-    <div class="text-center">
-      <button type="submit" class="btn btn-primary px-5 py-2">Confirm Booking</button>
-    </div>
-  </form>
+  </div>
 </div>
+<app-hotel-booking-footer></app-hotel-booking-footer>

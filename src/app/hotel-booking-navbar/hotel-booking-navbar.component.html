@@ -1,31 +1,37 @@
  <!-- nav bar -->
- <div class="sticky-top">
-  <nav class="navbar navbar-expand-sm bg-dark nav-top-1">
-    <div class="container-fluid">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link text-white" href="#">BookMyTrip</a>
-        </li>
-      </ul>
-      <ul class="navbar-nav justify-content-end">
-        <li class="nav-item">
-          <a class="nav-link text-white" href="#"><i class="bi bi-currency-rupee"></i>INR</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-white" href="#"><i class="bi bi-patch-question"></i></a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-white" href="#">REGISTER</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-white" href="#">SIGN IN</a>
-        </li>
+  <nav class="navbar navbar-expand-sm navbar-light bg-white border-warning border-bottom">
+  <div class="container">
+    <a class="navbar-brand" href="hotelbooking"><i class='uil uil-user'></i> BookMyTrip</a>
+
+    <!-- Updated toggler button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+      <span class="navbar-toggler-icon"></span>
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible nav items -->
+    <div class="collapse navbar-collapse custom-mobile-nav" id="navbarNav">
+      <ul class="navbar-nav ms-auto text-start">
+        <!-- <li class="nav-item"><a href="hotelbooking" class="nav-link"><span data-hover="INR"><i class="bi bi-currency-rupee"></i>INR</span></a></li>
+        <li class="nav-item"><a href="hotelbooking" class="nav-link"><span  data-hover="Help"><i class="bi bi-patch-question"></i> Help</span></a></li> -->
+        <ng-container *ngIf="this.auth.isAuthenticated();then authenticated;  else unauthenticated;">
+        </ng-container>
+        <ng-template #unauthenticated>
+          <li class="nav-item"><a href="register" class="nav-link"><span data-hover="Register">Register</span></a></li>
+          <li class="nav-item"><a href="login" class="nav-link"><span data-hover="LogIn">LogIn</span></a></li>
+        </ng-template>
+        <ng-template #authenticated>
+          <li class="nav-item "><a class="nav-link d-flex justify-content-center">{{this.user.displayName}}</a></li>
+          <li class="nav-item"><a (click)="logout()" class="nav-link"><span data-hover="LogOut">LogOut</span></a></li>
+        </ng-template>
       </ul>
     </div>
-  </nav>
-  <!-- <nav class="navbar navbar-expand-sm bg-light nav-top-2">
-    <div class="content">
-      <p class="text-shadows">Book Your Stay... Offers upto 50% on Hotels... Summer Special Discounts...</p>
-    </div>
-  </nav> -->
-</div>
+
+  </div>
+</nav>
+
+
+
+

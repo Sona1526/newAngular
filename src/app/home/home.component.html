@@ -1,124 +1,150 @@
-<!-- top nav content -->
-<div>
-
+<nav class="navbar navbar-expand-sm navbar-light border-bottom border-warning bg-white">
   <div class="container">
-    <nav class="navbar navbar-top-1 navbar-expand-sm p-0 m-0">
-      <div class="container-fluid d-flex justify-content-end p-0 m-0">
-        <ul class="navbar-nav ">
-          <li class="nav-item">
-            <a class="nav-link text-white" href="#">PHONE : 9500749387</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-white" href="#">EMAIL : sonabaskarans&#64;gmail.com</a>
-          </li>
-        </ul>
-      </div>
-    </nav>
-  </div>
+    <a class="navbar-brand" href=""> MY PORTFOLIO</a>
 
-  <nav class="navbar navbar-top-2 navbar-expand-sm bg-warning">
-    <div class="container-fluid">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link" href="#">SONA B</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link ms-5" href="#">FULL STACK DEVELOPER</a>
-        </li>
+    <!-- Updated toggler button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+      <span class="navbar-toggler-icon"></span>
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible nav items -->
+     <div class="collapse navbar-collapse custom-mobile-nav" id="navbarNav">
+      <ul class="navbar-nav ms-auto text-start">
+        <li class="nav-item"><a href="#about" class="nav-link"><span data-hover="About">About</span></a></li>
+        <li class="nav-item"><a href="#projects" class="nav-link"><span data-hover="Projects">Projects</span></a></li>
+        <li class="nav-item"><a href="#resume" class="nav-link"><span data-hover="Resume">Resume</span></a></li>
+        <li class="nav-item"><a href="#experience" class="nav-link"><span data-hover="Experience">Experience</span></a></li>
+        <li class="nav-item"><a href="#education" class="nav-link"><span data-hover="Education">Education</span></a></li>
+        <li class="nav-item"><a href="#skills" class="nav-link"><span data-hover="Skills">Skills</span></a></li>
       </ul>
-      <!-- <ul class="navbar-nav">
-        <li class="nav-item">
-         <img src="images/Sona.jpg" class="rounded-circle" style="width:70;height:70px;">
-        </li>
-         <li class="nav-item ">
-          <a class="nav-link" href="#">Contact</a>
-        </li>
-      </ul> -->
     </div>
-  </nav>
-
-</div>
-
-<app-myprojects></app-myprojects>
-<!-- home content -->
+  </div>
+</nav>
 
 
-<!-- <div class="container bg-light">
-  <div class="container">
-    <h1 class="h1 text-center">OBJECTIVE</h1>
-    <div class="card border-0">
-      <div class="card-body">
-        <p>To execute the knowledge and information into work and achieve success by making efforts to take the
-           company to great heights. It should allow me to utilize knowledge and skills in the best possible way
-           and should provide an opportunity to grow while contributing towards organizational growth.</p>
+<!-- ABOUT -->
+<section class="about mt-5 full-screen d-lg-flex justify-content-center align-items-center" id="about">
+  <div class="container"  id="resume">
+    <div class="row">
+
+      <div class="col-lg-7 col-md-12 col-12 d-flex align-items-center">
+        <div class="about-text">
+          <small class="small-text ms-0 ps-0">Welcome to <span class="mobile-block">my portfolio website!</span></small>
+         
+          <h1><p class="greet mr-2">{{ greeting }}! </p></h1>
+          <p class="about-para1 mr-2">I'm Sona , Full Stack Developer</p>
+          <!-- <p class="about-para2 fw-bold ">Skilled in creating responsive and dynamic web applications |
+            <span class="">front-end and back-end development</span>
+          </p> -->
+          <p class="about-para3">Results-driven Java Full Stack Developer with 1.5 years of hands-on experience designing, developing, and maintaining scalable web applications, CRM platforms, and e-commerce solutions. Currently advancing full-stack expertise in Core Java, Spring, Hibernate, and React.js at QSpiders. Proficient in front-end and back-end technologies including HTML5, CSS3, Bootstrap, JavaScript, TypeScript, Java, SQL, MySQL and Angular Framework. Skilled in translating business requirements into clean, responsive, and high-performance code with strong debugging and database optimization capabilities.</p>
+
+          <div class="custom-btn-group mt-4 g-3">
+            <a href="assets/docs/Sona_B_Resume.pdf" download class="btn custom-btn1 custom-btn-bg custom-btn-link"><i class="bi bi-file-earmark-pdf me-2"></i> Download My Resume</a>
+            <a href="#projects" class="btn custom-btn custom-btn-bg custom-btn-link ms-lg-2 ms-md-2"><i class='uil uil-file-alt'></i> Go to My Projects</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-  <div class="container mt-5">
-    <img src="images/Sona.jpg" class="d-flex mx-auto img-fluid w-25 h-25">
-  </div>
 
-  <div class="container mt-5">
-    <a href="myprojects" class="nav-link text-white text-center "><button type="button" class="btn btn-lg w-50 btn-dark">See My Projects</button></a>
-  </div>
-
-  <div class="container mt-5 ">
-    <div class="card border-0 bg-light">
-      <div class="card-body bg-white ">
-        <div class="row">
-          <div class="col-lg-6 col-md-6 col-sm-12">
-            <h1 class="h1">TECHNICAL SKILLS</h1>
-            <div *ngFor="let skill of skills" class="my-3">
-              <h5 class="mb-1">{{ skill.name }}</h5>
-              <div class="progress" style="height: 20px;">
-                <div
-                  class="progress-bar progress-bar-striped progress-bar-animated bg-warning"
-                  role="progressbar"  [style.width.%]="skill.level">
-                  {{ skill.level }}%
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-6 col-md-6 col-sm-12">
-            <h1 class="h1">FRAMEWORKS</h1>
-            <div *ngFor="let framework of frameworks" class="my-3">
-              <h5 class="mb-1">{{ framework.name }}</h5>
-              <div class="progress" style="height: 20px;">
-                <div
-                  class="progress-bar progress-bar-striped progress-bar-animated bg-dark"
-                  role="progressbar"  [style.width.%]="framework.level">
-                  {{ framework.level }}%
-                </div>
-              </div>
-            </div>
-
-
-            <h1 class="h1">APPLICATIONS</h1>
-            <div *ngFor="let application of applications" class="my-3">
-              <h5 class="mb-1">{{ application.name }}</h5>
-              <div class="progress" style="height: 20px;">
-                <div
-                  class="progress-bar progress-bar-striped progress-bar-animated bg-secondary"
-                  role="progressbar"  [style.width.%]="application.level">
-                  {{ application.level }}%
-                </div>
-              </div>
-            </div>
-          </div>
+      <div class="col-lg-5 col-md-12 col-12">
+        <div class="about-image svg">
+          <img src="assets/images/web-developer.jpg" class="img-fluid" alt="svg image">
         </div>
       </div>
 
     </div>
   </div>
-  <div class="container mt-5">
-    <h1 class="h1">SKILLS</h1>
-    <ul class="list-group">
-      <li class="list-group-item">Design and executing the program logic.</li>
-      <li class="list-group-item">Analysing the program for accurate result.</li>
-      <li class="list-group-item"> Analysing the requirement and create software UI and functionalities.</li>
-      <li class="list-group-item"> Able to work in front-end and backend.</li>
-      <li class="list-group-item"> Experienced in Creating CRM Applications and E-commerce websites.</li>
-      <li class="list-group-item"> Experience in Providing User-friendly interface and Admin Panel to clients.</li>
-    </ul>
+</section>
+<!-- Projects -->
+<section id="projects" class="py-5 bg-white projects">
+  <div class="container">
+    <h2 class="text-center mb-5">My Projects</h2>
+    <div class="row g-4">
+      <!-- Project 1 -->
+      <div class="col-md-6 col-lg-4 mx-auto">
+        <div class="card h-100 shadow-sm border-0 pb-3">
+          <img src="assets/images/hotel.jpg" class="card-img-top" alt="Hotel Booking Project">
+          <div class="card-body">
+            <h5 class="card-title">Hotel Booking Website</h5>
+            <p class="card-text">Responsive hotel booking Website built with Angular, Typescript, Bootstrap, and custom filtering logic.</p>
+            <a href="hotelbooking" class="btn custom-btn1 btn-live-demo">View Site</a>
+
+            
+          </div>
+          <div class="card-footer bg-white border-0 d-flex justify-content-between">
+            <button type="button" class="btn btn-dark text-white btn-outline-dark btn-sm" data-bs-toggle="modal" data-bs-target="#hotelModal">
+              Preview
+            </button>
+            <a href="https://github.com/Sona1526/newAngular" target="_blank" class="btn btn-outline-dark btn-sm">GitHub</a>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 pb-3">
+          <img src="assets/images/hotel.jpg" class="card-img-top" alt="Hotel Booking Project">
+          <div class="card-body">
+            <h5 class="card-title text-center">Comming Soon</h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 pb-3">
+          <img src="assets/images/hotel.jpg" class="card-img-top" alt="Hotel Booking Project">
+          <div class="card-body">
+            <h5 class="card-title text-center">Comming Soon</h5>
+          </div>
+        </div>
+      </div> -->
+      <!-- Modal -->
+      <div class="modal fade" style="z-index: 999999999;" id="hotelModal" tabindex="-1" aria-labelledby="hotelModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="hotelModalLabel">Hotel Booking Website</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <img src="assets/images/hotel.jpg" class="img-fluid w-100 rounded mb-3" alt="Hotel Booking">
+              <p>A fully responsive hotel booking platform developed using <strong>Angular</strong> and <strong>TypeScript</strong>, designed to offer a seamless user experience for browsing, filtering, and reserving hotels.</p>
+              <ul>
+                <li><strong>Dynamic Filtering</strong> – by places, amenities, property types, facilities, and more</li>
+                <li><strong>Reusable Angular Components</strong> – optimized for scalability</li>
+                <li><strong>Responsive UI</strong> – built with Bootstrap for clean mobile and desktop views</li>
+                <li><strong>Data-driven Display</strong> – hotels by state, city, and destination</li>
+                <li><strong>Extendable Design</strong> – architecture ready for login, booking, and payment features</li>
+              </ul>
+              <p class="mt-1"><strong>Technologies:</strong> Angular, TypeScript, HTML5, SCSS, Bootstrap 5</p>
+            </div>
+            <div class="modal-footer">
+              <a href="hotelbooking" class="btn btn-primary hover-color-white">Live Demo</a>
+              <a href="https://github.com/Sona1526/newAngular" target="_blank" class="btn btn-dark">GitHub</a>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-</div> -->
+</section>
+<!-- SKILLS -->
+<section class="skills-section py-5 bg-light" id="skills">
+  <div class="container">
+    <h2 class="text-center mb-5">My Skills</h2>
+    <!-- Skills Item -->
+    <div class="row text-center justify-content-center">
+      <div *ngFor="let skill of skills" class="col-4 col-md-2 mb-4 shadow-sm">
+        <img src="assets/skills/{{skill.image}}.png" class="img-fluid m-2" alt="HTML">
+        <p>{{skill.name}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- FOOTER -->
+<app-hotel-booking-footer></app-hotel-booking-footer>

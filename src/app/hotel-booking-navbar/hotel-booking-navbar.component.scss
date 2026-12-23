@@ -9,7 +9,26 @@
 .input-row{
   background-color :#ffc300 !important;
 }
-
+.nav-item{
+cursor:pointer;
+}
+//navbar mobile view
+@media (max-width: 576px) {
+  .custom-mobile-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 50%;
+    background-color: #fff;
+    z-index: 999;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+  }
+  .nav-item{
+    padding:10px 20px;
+    
+  }
+}
 //***********************************************top sticky animation
 // =======================
 // THEME COLOR VARIABLES

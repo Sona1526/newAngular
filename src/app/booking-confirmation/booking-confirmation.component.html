@@ -1,70 +1,85 @@
+<app-hotel-booking-navbar></app-hotel-booking-navbar>
+
 <div class="container-fluid">
   <div class="container py-5">
-      <div class="row justify-content-center">
-        <div class="col-md-8">
-          <div class="card shadow-lg rounded-4">
-            <div class="card-body text-center p-5">
-              <div class="mb-4">
-                <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
-              </div>
-              <h2 class="card-title mb-3 text-success">Booking Confirmed!</h2>
-              <p class="card-text fs-5">
-                Thank you for your booking. A confirmation email has been sent to your registered email address.
-              </p>
-              <p class="text-muted">We look forward to hosting you!</p>
-              <a href="/" class="btn btn-primary mt-4 px-4 py-2">Back to Home</a>
-            </div>
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow-lg rounded-4">
+          <div class="card-body text-center p-5">
+            <img src="assets/images/confirmation-2.gif" class="gif-popup-img" alt="Booking Confirmed">
+            <h2 class="card-title mb-3 text-success">Booking Confirmed!</h2>
+            <p class="card-text fs-5">
+              Thank you for your booking. A confirmation email has been sent to your registered email address.
+            </p>
+            <p class="text-muted">We look forward to hosting you!</p>
+            <a href="hotelbooking" class="btn btn-primary mt-4 px-4 py-2">Back to Home</a>
           </div>
         </div>
       </div>
     </div>
-
+  </div>
 
   <div class="container my-5" style="max-width: 800px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333;">
 
-    <div class="text-center mb-4">
-      <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
-      <h2 class="mt-3">Booking Confirmation</h2>
-      <p class="text-muted">Thank you for choosing Taj Mahal Palace</p>
+    <div class="text-center mb-4" *ngIf="hotelDetail">
+      <h2 class="mt-3">Booking Details</h2>
+      <p class="text-muted">Thank you for choosing {{ hotelDetail.hotelName }}</p>
     </div>
 
-    <hr class="mb-4">
-
-    <div class="mb-4">
+    <!-- Guest Info -->
+    <div class="mb-3 border rounded-4 shadow-sm p-3 bg-white">
       <h5 class="text-primary mb-3">Guest Information</h5>
-      <p><strong>Name: </strong> {{customerDetails.firstName + customerDetails.lastName}}</p>
-      <p><strong>Email:</strong> {{customerDetails.email}}</p>
-      <p><strong>Phone:</strong> {{customerDetails.phone}}</p>
+      <p><strong>Name:</strong> {{ customerDetails?.firstName }} {{ customerDetails?.lastName }}</p>
+      <p><strong>Email:</strong> {{ customerDetails?.email }}</p>
+      <p><strong>Phone:</strong> {{ customerDetails?.phone }}</p>
     </div>
 
-    <hr>
-
+    <!-- Booking Info -->
     <div class="mb-4">
-      <h5 class="text-primary mb-3">Booking Details</h5>
-      <p><strong>Hotel:</strong> Taj Mahal Palace</p>
-      <p><strong>Room Type:</strong> Deluxe Sea View Room</p>
-      <p><strong>Check-In:</strong> 25 April 2025</p>
-      <p><strong>Check-Out:</strong> 28 April 2025</p>
-      <p><strong>No. of Guests:</strong> 2 Adults, 1 Child</p>
-      <p><strong>No. of Rooms:</strong> 1 Room</p>
-      <p><strong>Total Amount:</strong> ₹15,000</p>
+      <div class="border rounded-4 shadow-sm p-3 bg-white mb-3">
+        <div>
+          <h5 class="text-primary mb-3">Booking Details</h5>
+          <p>
+            <strong>Hotel:</strong> {{ roomDetail[0].hotelName }}
+            <small style="font-size: medium;" class="px-1" *ngFor="let star of getStars(roomDetail[0]?.starRating)">
+              <i class="text-warning bi bi-star-fill"></i>
+            </small>
+            <small style="font-size: medium;" class="px-1" *ngIf="(roomDetail[0]?.starRating ?? 0) % 1 !== 0">
+              <i class="text-warning bi bi-star-half"></i>
+            </small>
+          </p>
+          <p>
+            <strong>Address: </strong>
+            <small><i class="bi bi-geo-alt-fill"></i> {{ roomDetail[0].address }}</small>
+          </p>
+
+          <strong>Booked Rooms Details:</strong>
+          <div *ngFor="let type of roomNameNos;let i=index;" class="mt-2">
+            <p>
+              {{ type.roomsBooked }} x {{ type.roomName }} Room
+            </p>
+          </div>
+
+          <p><strong>Check-In:</strong> {{ today }}</p>
+          <p><strong>Check-Out:</strong> {{ tomorrow }}</p>
+          <p><strong>Total Amount:</strong> ₹{{ totPrice | number:'1.0-0'}}</p>
+        </div>
+      </div>
     </div>
 
-    <hr>
-
-    <div class="mb-4">
+    <!-- Payment Info -->
+    <div class="border rounded-4 shadow-sm p-3 bg-white mb-3">
       <h5 class="text-primary mb-3">Payment Information</h5>
-      <p><strong>Payment Status:</strong> Paid</p>
-      <p><strong>Payment Method:</strong> Credit Card (**** 2345)</p>
+      <p><strong>Payment Status:</strong> Pay at Property</p>
+      <!-- <p><strong>Payment Method:</strong> Credit Card (**** 2345)</p> -->
     </div>
 
-    <hr>
-
+    <!-- Footer -->
     <div class="text-center mt-5">
       <p class="text-muted">We look forward to welcoming you!</p>
-      <small>For any assistance, contact us at supporttajhotels.com</small>
+      <small>For any assistance, contact us at supportbookMyTrip.com</small>
     </div>
-
   </div>
-
 </div>
+
+<app-hotel-booking-footer></app-hotel-booking-footer>

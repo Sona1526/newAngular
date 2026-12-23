@@ -1,182 +1,280 @@
 <app-hotel-booking-navbar></app-hotel-booking-navbar>
 <div>
   <!-- home content --> <!-- background-image with inputs -->
-  <div class="container-fluid" id="bg-img">
-    <div class="container px-5" id="home-inputs-content">
-        <h5>Find Your Next Stay</h5>
-        <p>Search Low Prices on Hotels, Home and much more</p>
+  <div class="container-fluid" id="bg-img" style=" background-image: url('assets/images/hotel.jpg');">
+    <div class="container" id="home-inputs-content">
+      <h2 class="mb-2 " style="color:#ffffff">Find Your Next Stay</h2>
+      <p style="color:#ffffff">Search Low Prices on Hotels, Home and much more</p>
+      <div class="contact-form bg-warning m-0 p-0">
+        <form method="post" #inputform="ngForm" (submit)="sendMessage(inputform)" class="m-0 p-0">
+          <div class="row w-100 d-flex justify-content-center mx-auto">
 
-      <form method="post" class="bg-primary" #inputform="ngForm" (submit)="sendMessage(inputform)">
-        <div class="row input-row d-flex mx-auto py-2 rounded" style="border:2px solid #000000;box-shadow: 0px 0px 15px #000000;">
-          <div class="col-lg-4 col-md-6 col-sm-12 my-1">
-            <div class="input-group">
-              <span class="input-group-text"><i class="bi bi-buildings"></i></span>
-              <input type="text" class="form-control p-4" name="place" [(ngModel)]="place" placeholder="Where are you going?" >
-            </div>
-            <p *ngIf="submitted && hotelSiteSearch == undefined" class="text-warning ps-5 py-0 my-0 ">Please Enter valid destination</p>
-          </div>
-          <div class="col-lg-3 col-md-6 col-sm-12 my-1 p-0 bg-white">
-            <mat-form-field class="w-100">
-              <mat-date-range-input  [rangePicker]="picker"  class="m-1">
-                <input matStartDate name="checkin"  [(ngModel)]="checkin" placeholder="Check-in date" class="text-dark text-center" readonly>
-                <input matEndDate name="checkout"  [(ngModel)]="checkout" placeholder="Check-out date" class="text-dark text-center " readonly>
-              </mat-date-range-input>
-              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-              <mat-date-range-picker #picker ></mat-date-range-picker>
-            </mat-form-field>
-          </div>
-
-          <div class="col-lg-3 col-md-6 col-sm-12 my-1">
-            <div class="dropdown w-100">
-                <button type="button" class="form-control p-4 text-start dropdown-toggle toggle-btn" data-bs-toggle="dropdown" aria-expanded="false" > <i class="bi bi-person-fill"></i>  &nbsp; &nbsp; {{adult}} Adult - {{children}} children - {{room}} room </button>
-              <div class="dropdown-menu" style="width: 300px;" (click)="$event.stopPropagation()">
-                <div class="container">
-
-                  <!-- Adult -->
-                  <div class="row mb-3 align-items-center">
-                    <div class="col-lg-6 col-md-6 col-sm-6">
-                      <label for="adult" class="form-label mb-0">Adult</label>
+            <!-- Destination -->
+            <div #containerRef class="col-lg-4 col-12">
+              <div class="input-group input-class" style="position: relative;">
+                <span class="input-group-text"><i class="bi bi-buildings text-primary"></i></span>
+                <input type="text" class="form-control" name="place" [(ngModel)]="place" value="{{places}}"
+                  placeholder="Where are you going?"  id="dropdownMenuLink" data-toggle="dropdown"
+                  required="" (focus)="showDropdown = true"  (input)="showDropdown = true" (blur)="hideDropdownWithDelay()"
+                 >
+              </div>
+              <div class="dropdown-menu show col-lg-4 col-12" aria-labelledby="dropdownMenuLink"  *ngIf="showDropdown && filteredDropdownPlaces.length > 0">
+                <p class="p-2 m-0"><b style="color: #000000;">Popular Nearby Destinations</b></p>
+                <a *ngFor="let dropdownPlace of filteredDropdownPlaces" class="dropdown-item" (mousedown)="selectPlace(dropdownPlace)">
+                  <div class="d-flex align-items-stretch">
+                    <div class="d-flex align-items-center justify-content-center px-1">
+                      <i class="bi bi-geo-alt fs-3"></i>
                     </div>
-                    <div class="col-lg-6 col-md-6 col-sm-6">
-                      <div class="input-group">
-                        <button class="btn btn-outline-secondary" type="button" (click)="decrement('adult')">-</button>
-                        <input type="text" class="form-control text-center" name="adult" [(ngModel)]="adult" readonly>
-                        <button class="btn btn-outline-secondary" type="button" (click)="increment('adult')">+</button>
-                      </div>
+                    <div class="d-flex flex-column justify-content-center ps-2">
+                      <span style="font-size: normal;font-weight: 600;">{{ dropdownPlace }}</span>
+                      <small class="text-muted">India</small>
                     </div>
                   </div>
+                </a>
 
-                  <!-- Children -->
-                  <div class="row mb-3 align-items-center">
-                    <div class="col-lg-6 col-md-6 col-sm-6">
-                      <label for="children" class="form-label mb-0">Children</label>
-                    </div>
-                    <div class="col-lg-6 col-md-6 col-sm-6">
-                      <div class="input-group">
-                        <button class="btn btn-outline-secondary" type="button" (click)="decrement('children')">-</button>
-                        <input type="text" class="form-control text-center" name="children" [(ngModel)]="children" readonly>
-                        <button class="btn btn-outline-secondary" type="button" (click)="increment('children')">+</button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Room -->
-                  <div class="row mb-3 align-items-center">
-                    <div class="col-lg-6 col-md-6 col-sm-6">
-                      <label for="room" class="form-label mb-0">Room</label>
-                    </div>
-                    <div class="col-lg-6 col-md-6 col-sm-6">
-                      <div class="input-group">
-                        <button class="btn btn-outline-secondary" type="button" (click)="decrement('room')">-</button>
-                        <input type="text" class="form-control text-center" name="room" [(ngModel)]="room" readonly>
-                        <button class="btn btn-outline-secondary" type="button" (click)="increment('room')">+</button>
-                      </div>
-                    </div>
-                  </div>
-
+              </div>
+              <div *ngIf="showErrorPopover && submitted && hotelSiteSearch == undefined"
+                  class="col-lg-4 col-12 popover bs-popover-bottom show fade shadow-sm ms-5 w-100">
+                <div class="popover-arrow" style="color: #ff0000;"></div>
+                <div class="popover-body">
+                  Enter valid Destination
                 </div>
-                <div class="dropdown-divider"></div>
-                <div class="row mb-3 align-items-center">
-                  <div class="col-lg-6 col-md-6 col-sm-6">
-                    <label class="dropdown-item" for="pets">Travelling With Pets?</label>
+              </div>
+
+
+              <!-- <p *ngIf="submitted && hotelSiteSearch == undefined" class="text-danger ps-5 pb-1 my-0"><small>Please
+                  Enter valid destination</small></p> -->
+            </div>
+
+            <!-- Dates -->
+            <div class="col-lg-3 col-12">
+              <div class="w-100" style="cursor: pointer;">
+                <div class="input-group shadow-sm rounded-3  border-secondary-subtle overflow-hidden w-100">
+                  <span class="input-group-text bg-white"><i class="bi bi-calendar-event text-primary"></i></span>
+                  <input id="date-range" type="text" class="form-control border-0 " name="dateRange"
+                    [(ngModel)]="dateRange" placeholder="Check-in &nbsp; &nbsp; | &nbsp; &nbsp; Check-out" readonly
+                    required="" style="cursor: pointer;">
+                  <!-- <p *ngIf="submitted && (checkin || checkout) == undefined" class="text-danger ps-5 pb-1 my-0">
+                    <small>Please Enter Check-in Check-out</small></p> -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Guest -->
+            <div class="col-lg-3 col-12">
+              <div class="dropdown w-100">
+                <button type="button" class="form-control text-start dropdown-toggle toggle-btn"
+                  data-bs-toggle="dropdown" aria-expanded="false"> <i class="bi bi-person-fill text-primary"></i> &nbsp;
+                  &nbsp; {{adult}} Adult - {{children}} children - {{room}} room </button>
+                <!-- guest dropdown -->
+                <div class="dropdown-menu col-12 custom-dropdown" (click)="$event.stopPropagation()">
+                  <div class="container">
+                    <!-- Adult -->
+                    <div class="row mb-1 align-items-center">
+                      <div class="col-lg-6 col-md-6 col-6 ">
+                        <label for="adult" class="form-label mb-0">Adult</label>
+                      </div>
+                      <div class="col-lg-6 col-md-6 col-6">
+                        <div class="input-group">
+                          <button class="btn btn-outline-secondary" type="button"
+                            (click)="decrement('adult')">-</button>
+                          <input type="text" class="form-control text-center" name="adult" [(ngModel)]="adult" readonly>
+                          <button class="btn btn-outline-secondary" type="button"
+                            (click)="increment('adult')">+</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Children -->
+                    <div class="row mb-1 align-items-center">
+                      <div class="col-lg-6 col-md-6 col-6">
+                        <label for="children" class="form-label mb-0">Children</label>
+                      </div>
+                      <div class="col-lg-6 col-md-6 col-6">
+                        <div class="input-group">
+                          <button class="btn btn-outline-secondary" type="button"
+                            (click)="decrement('children')">-</button>
+                          <input type="text" class="form-control text-center" name="children" [(ngModel)]="children"
+                            readonly>
+                          <button class="btn btn-outline-secondary" type="button"
+                            (click)="increment('children')">+</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Room -->
+                    <div class="row mb-1 align-items-center">
+                      <div class="col-lg-6 col-md-6 col-6">
+                        <label for="room" class="form-label mb-0">Room</label>
+                      </div>
+                      <div class="col-lg-6 col-md-6 col-6">
+                        <div class="input-group">
+                          <button class="btn btn-outline-secondary" type="button" (click)="decrement('room')">-</button>
+                          <input type="text" class="form-control text-center" name="room" [(ngModel)]="room" readonly>
+                          <button class="btn btn-outline-secondary" type="button" (click)="increment('room')">+</button>
+                        </div>
+                      </div>
+                    </div>
+
                   </div>
-                  <div class="col-lg-6 col-md-6 col-sm-6">
-                    <div class="form-check form-switch d-flex ">
-                      <input class="form-check-input  ms-auto me-3" type="checkbox" id="pets" name="pets" [(ngModel)]="pets" value="yes" checked>
+                  <div class="dropdown-divider"></div>
+                  <div class="row mb-3 align-items-center">
+                    <div class="col-lg-6 col-md-6 col-6">
+                      <label class="dropdown-item" for="pets">Travelling With Pets?</label>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-6">
+                      <div class="form-check form-switch d-flex ">
+                        <input class="form-check-input  ms-auto me-3" type="checkbox" id="pets" name="pets"
+                          [(ngModel)]="pets" value="yes" checked>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="col-lg-2 col-md-6 col-sm-12 my-1">
-            <button type="submit" class="btn btn-prime w-100 h-100 fs-4" >Search</button>
-          </div>
-        </div>
-      </form>
 
-    </div>
-  </div>
-
-  <!-- Browse By type Content-->
-  <div class="container-fluid pt-5 ">
-    <div class="container ">
-      <h3>Browse By Property Type</h3>
-      <p>Stay at which type of property you like it</p>
-      <div class=" d-flex align-items-center">
-        <button class="btn bg-light rounded-circle btn-scroll" (click)="scrollLeft()">
-          <i class="bi bi-chevron-left"></i>
-        </button>
-        <div #scrollContainer class="scroll-wrapper d-flex flex-nowrap overflow-scroll py-2" style="scroll-behavior: smooth; width: 100%;">
-          <div class="card me-4 border-0 rounded " style="width: 15rem;min-width: 10rem;" *ngFor="let property of properties">
-            <img class="card-img-top"   src="/hotelbookingimages/tajmahal.jpg" alt="Card image cap">
-            <div class="card-body ps-0">
-              <a href="#" class="nav-link card-title">{{property.name}}</a>
+            <div class="ml-lg-auto col-lg-2 col-12">
+              <input type="submit" class="form-control submit-btn" value='Search' >  
             </div>
           </div>
-        </div>
-        <button class="btn bg-light rounded-circle btn-scroll" (click)="scrollRight()">
-          <i class="bi bi-chevron-right"></i>
-        </button>
+        </form>
       </div>
+
+
     </div>
   </div>
 
-  <!--  Popular Destinations Content -->
-  <div class="container-fluid">
+  <!-- Browse By type Content -->
+  <div class="container-fluid mt-5">
     <div class="container">
-      <h3>Popular Destinations</h3>
-      <p>Lot of offers in a Popular Destination explore it</p>
-      <div class=" d-flex align-items-center">
-        <button class="btn bg-light rounded-circle btn-scroll" (click)="scrollLeft1()">
-          <i class="bi bi-chevron-left"></i>
+      <h3 class="fs-4">Browse By Property Type</h3>
+      <p class="text-muted">Stay at the type of property you like</p>
+      <div class="d-flex align-items-center">
+        <!-- Scroll Left Button - hidden on small screens -->
+        <button class="btn bg-warning rounded-circle d-none d-md-flex align-items-center justify-content-center me-2"
+          (click)="scrollLeft()" style="width: 2.5rem; height: 2.5rem;">
+          <i class="bi bi-chevron-left text-white"></i>
         </button>
-        <div #scrollContainer1 class="scroll-wrapper d-flex flex-nowrap overflow-scroll py-2" style="scroll-behavior: smooth; width: 100%;">
-          <div class="card me-4 border-0 rounded  p-1 " style="width: 10rem;min-width: 10rem;" *ngFor="let destination of destinations">
-            <img class="card-img-top rounded-circle" style="min-height: 9rem;min-width: 8rem;" src="/hotelbookingimages/tajmahal.jpg" alt="Card image cap">
-            <div class="card-body w-100">
-              <a href="#" class="nav-link text-center  bg-dark text-white rounded py-1">{{destination.name}}</a>
+
+        <!-- Scrollable Container -->
+        <div #scrollContainer class="scroll-wrapper d-flex flex-nowrap overflow-scroll py-2 pt-3"
+          style="scroll-behavior: smooth; width: 100%;">
+          <!-- Property Card -->
+          <div *ngFor="let property of propertyTypeArray;let i=index;" (click)="getPropertyType(property.type)"
+            class="card me-3 border-0 flex-shrink-0" style="width: 12rem; min-width: 12rem;">
+            <img class="card-img-top rounded border-1 border-white" src="assets/hotelbookingimages/hotel-{{i+1}}.jpg" alt="Property Image"
+              style="height: 9rem; object-fit: cover;">
+            <div class="card-body ps-0">
+              <a class="nav-link fw-semibold">{{property.type}}</a>
+              <a class="nav-link text-muted ">{{property.count}} Properties</a>
             </div>
           </div>
         </div>
-        <button class="btn bg-light rounded-circle btn-scroll" (click)="scrollRight1()">
-          <i class="bi bi-chevron-right"></i>
+
+        <!-- Scroll Right Button - hidden on small screens -->
+        <button class="btn bg-warning rounded-circle d-none d-md-flex align-items-center justify-content-center ms-2"
+          (click)="scrollRight()" style="width: 2.5rem; height: 2.5rem;">
+          <i class="bi bi-chevron-right text-white"></i>
         </button>
       </div>
     </div>
   </div>
 
   <!-- Pick a Vibe Content -->
-  <div class="container-fluid mb-2">
+  <div class="container-fluid mb-2 mt-5">
     <div class="container">
       <h3>Quick and Easy Planner</h3>
       <p>Pick a vibe and explore the top destination in India</p>
-          <button type="button" class="btn btn-outline-dark rounded me-3"
-            [ngClass]="{'btn-dark': selectedTypeName == type.name, 'btn-outline-dark': selectedTypeName !== type.name}"
-            *ngFor="let type of types"  (click)="typeClick(type.name)">{{type.name}}
-          </button>
+      <div class="row w-100 mt-3 gx-2 gy-2">
+        <div class="col-4 col-md-2 col-lg-1" *ngFor="let type of types">
+          <button type="button" class="btn w-100 border border-warning custom-btn" (click)="typeClick(type.name)"
+            [ngStyle]="{
+              'background-color': selectedTypeName === type.name ? '#000000' : '#ffffff',
+              'color': selectedTypeName === type.name ? '#ffc200' : '#000000'
+            }"
+          >  {{ type.name }}</button>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- quick & easy planner -->
   <div class="container-fluid ">
     <div class="container">
-      <div class=" d-flex align-items-center">
-        <button class="btn bg-light rounded-circle btn-scroll" (click)="scrollLeft2()">
-          <i class="bi bi-chevron-left"></i>
-        </button>
-        <div [ngClass]="animationfade"  #scrollContainer2 class="scroll-wrapper d-flex flex-nowrap overflow-scroll py-2" id="typePlacesContainer" style="scroll-behavior: smooth; width: 100%;">
-          <div class="card me-4 border-0 rounded " style="width: 14rem;min-width: 14rem;" *ngFor="let typeplace of typePlaces">
-            <img class="card-img-top "style="min-height: 12rem;" src="/hotelbookingimages/tajmahal.jpg" alt="Card image cap">
-            <div class="card-body ps-0">
-              <a href="#" class="nav-link card-title">{{typeplace}}</a>
+      <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+        <!-- <h6 class="section-title bg-white text-center text-primary px-3">Packages</h6>
+        <h1 class="mb-5">Awesome Packages</h1> -->
+      </div>
+      <div class="row justify-content-center quick-easy-planner-div">
+        <div class=" col-lg-4 col-md-4 pe-3 col-12" data-wow-delay="0.1s" *ngFor="let places of typePlaces;let i=index;">
+          <div class="package-item shadow my-3 stayPackage" >
+            <div class="overflow-hidden">
+              <img class="img-fluid cursor-pointer" style="cursor: pointer;" src="assets/hotelbookingimages/hotel-{{i+1}}.jpg" alt="" (click)="getDestination(places)">
+            </div>
+            <div class="d-flex border-bottom">
+              <small class="flex-fill text-center border-end py-2"><i
+                  class="fa fa-map-marker-alt text-primary me-2"></i>{{places}}</small>
+              <small class="flex-fill text-center border-end py-2"><i class="fa fa-calendar-alt text-primary me-2"></i>3
+                days</small>
+              <small class="flex-fill text-center py-2"><i class="fa fa-user text-primary me-2"></i>2 Person</small>
+            </div>
+            <div class="text-center p-4">
+              <h3 class="mb-0">{{ places }} Stay Package</h3>
+              <div class="mb-3">
+                <small class="fa fa-star text-warning"></small>
+                <small class="fa fa-star text-warning"></small>
+                <small class="fa fa-star text-warning"></small>
+                <small class="fa fa-star text-warning"></small>
+                <small class="fa fa-star text-warning"></small>
+              </div>
+              <p>Discover more hotel options and hidden gems in <strong>{{ place }}</strong>. Perfect for a 3-day getaway filled with local culture, cuisine, and comfort.</p>
+              <div class="d-flex justify-content-center mb-2">
+                <a data-bs-toggle="collapse" href="#readMoreContent{{i}}" class="btn hover-color-white btn-sm btn-primary px-3 border-end"
+                    style="border-radius: 30px 0 0 30px;">Read More
+                </a>
+                <a class="btn hover-color-white btn-sm btn-primary px-3" style="border-radius: 0 30px 30px 0;" (click)="getDestination(places)">Book Now</a>
+              </div>
+              <div class="collapse text-center" id="readMoreContent{{i}}">
+                <div class="card border-0 card-body p-2 mx-auto" style="max-width: 400px;">
+                  {{places}} Has More hotels to explore within 3 days you can book in {{places}} for the vibe
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <button class="btn bg-light rounded-circle btn-scroll" (click)="scrollRight2()">
-          <i class="bi bi-chevron-right"></i>
+      </div>
+    </div>
+  </div>
+  
+  <!--  Popular Destinations Content -->
+  <div class="container-fluid mt-4">
+    <div class="container">
+      <h3>Popular Destinations</h3>
+      <p>Lot of offers in a Popular Destination explore it</p>
+      <div class=" d-flex align-items-center">
+        <button class="btn bg-warning rounded-circle btn-scroll d-none d-md-flex" (click)="scrollLeft1()">
+          <i class="bi bi-chevron-left text-white"></i>
+        </button>
+        <div #scrollContainer1 class="scroll-wrapper d-flex flex-nowrap overflow-scroll py-2"
+          style="padding-left: 20px; scroll-behavior: smooth; width: 100%;">
+          <div class="card me-4 border-0 rounded  p-1 " style="width: 10rem;min-width: 10rem;"
+            *ngFor="let destination of dropdownPlaces;let i=index;" (click)="getDestination(destination)">
+            <img class="card-img-top rounded-circle" style="height:9rem;min-height: 9rem;min-width: 8rem;"
+              src="assets/hotelbookingimages/hotel-{{i+1}}.jpg" alt="Card image cap">
+            <div class="card-body w-100">
+              <a class="nav-link text-center">{{destination}}</a>
+            </div>
+          </div>
+        </div>
+        <button class="btn bg-warning rounded-circle btn-scroll d-none d-md-flex" (click)="scrollRight1()">
+          <i class="bi bi-chevron-right text-white"></i>
         </button>
       </div>
     </div>
   </div>
+
+
+
+
 </div>
 <app-hotel-booking-footer></app-hotel-booking-footer>

@@ -28,16 +28,27 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "src/assets",
+                "output": "/assets"
               }
             ],
             "styles": [
               "@angular/material/prebuilt-themes/cyan-orange.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/bootstrap-icons/font/bootstrap-icons.css",
-               "src/styles/styles.scss"
+               "src/styles/styles.scss",
+               "src/styles/css/owl.carousel.min.css",
+               "src/styles/css/owl.theme.default.min.css"
+
             ],
-            "scripts": ["node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"],
+            "scripts": ["node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+            ,"src/styles/js/custom.js",
+            "src/styles/js/Headroom.js",
+            "src/styles/js/jquery.min.js",
+            "src/styles/js/jQuery.headroom.js",
+            "src/styles/js/owl.carousel.min.js",
+            "src/styles/js/popper.min.js",
+            "src/styles/js/smoothscroll.js"],
             "stylePreprocessorOptions": {
                 "includePaths": ["src/styles"]
               }
@@ -48,8 +59,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "3mb"
+                  "maximumWarning": "5mb",
+                  "maximumError": "6mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -94,7 +105,8 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "src/assets",
+                 "output": "/assets"
               }
             ],
             "styles": [
@@ -102,8 +114,21 @@
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/bootstrap-icons/font/bootstrap-icons.css",
               "src/styles/styles.scss"
+
+              ,"src/styles/css/owl.carousel.min.css",
+              "src/styles/css/owl.theme.default.min.css"
             ],
-            "scripts": ["node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"],
+            "scripts": [
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+              ,"src/styles/js/custom.js",
+              "src/styles/js/Headroom.js",
+              "src/styles/js/jquery.min.js",
+              "src/styles/js/jQuery.headroom.js",
+              "src/styles/js/owl.carousel.min.js",
+              "src/styles/js/popper.min.js",
+              "src/styles/js/smoothscroll.js"
+
+            ],
             "stylePreprocessorOptions": {
                 "includePaths": ["src/styles"]
               }

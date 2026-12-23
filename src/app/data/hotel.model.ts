@@ -11,8 +11,6 @@ export interface Hotel {
   reviewRating: number;
   reviewCount: number;
   shortDescriptions: string[];
-  actualPrice: number;
-  offerPrice: number;
   currency: string;
   checkInTime: string;
   checkOutTime: string;
@@ -25,14 +23,13 @@ export interface Hotel {
     longitude: number;
   };
   hotelAmenities: string[];
-  imageList: {
-    src: string;
-  }[];
+  imageList:string[];
   roomTypes: {
+    id:number;
     name: string;
     guests: number;
     roomPrice: number;
-    roomOfferPrice: number;
+    offerPrice: number;
 
     beds: string;
     availability: number;
