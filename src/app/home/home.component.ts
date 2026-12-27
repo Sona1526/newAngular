@@ -15,7 +15,7 @@ export class HomeComponent implements OnInit {
       { name: 'Bootstrap', image: 'bootstrap' },
       { name: 'JavaScript', image: 'javascript' },
       { name: 'TypeScript', image: 'typescript' },
-      { name: 'JQuery', image: 'jquery' },
+      
       { name: 'JAVA', image: 'javaa' },
       { name: 'SQL', image: 'sql' },
 
